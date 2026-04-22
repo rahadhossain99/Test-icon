@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ১. নাম এবং বর্ণনা (ব্রাউজার শর্টকাটের জন্য অত্যন্ত গুরুত্বপূর্ণ) -->
+    <title>আমার প্রফেশনাল অ্যাপ</title>
+    <meta name="description" content="আমার নিজস্ব ওয়েবসাইটের আইকন এবং পিডব্লিউএ সেটআপ">
+    
+    <!-- অ্যান্ড্রয়েড এবং সাধারণ ব্রাউজারের জন্য নাম -->
+    <meta name="application-name" content="আমার অ্যাপ">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- আইফোন বা আইওএস এর জন্য নাম এবং মোড -->
+    <meta name="apple-mobile-web-app-title" content="আমার অ্যাপ">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- ২. আইকন সেটআপ (সবচেয়ে নির্ভরযোগ্য পদ্ধতি) -->
+    <!-- আপনার দেওয়া ইমেজ লিঙ্কটি এখানে ব্যবহার করা হয়েছে -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co.com/C5HwB6s6/10055511.png">
+    <link rel="shortcut icon" href="https://i.ibb.co.com/C5HwB6s6/10055511.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co.com/C5HwB6s6/10055511.png">
+
+    <!-- থিম কালার (অ্যাড্রেস বার কালার পরিবর্তন করবে) -->
+    <meta name="theme-color" content="#4A90E2">
+
+    <!-- ৩. ম্যানিফেস্ট ফাইল (ডাটা ইউআরএল হিসেবে দেওয়া হয়েছে যাতে ব্লব এরর না আসে) -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"আমার প্রফেশনাল অ্যাপ","short_name":"আমার অ্যাপ","start_url":".","display":"standalone","background_color":"#ffffff","theme_color":"#4A90E2","icons":[{"src":"https://i.ibb.co.com/C5HwB6s6/10055511.png","sizes":"192x192","type":"image/png"}]}'>
+
+    <style>
+        :root {
+            --primary: #4A90E2;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .status-badge {
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://i.ibb.co.com/C5HwB6s6/10055511.png" alt="App Icon" class="app-icon">
+        <h1>আমার অ্যাপ</h1>
+        <p>আইকন এবং এরর ফিক্স করা হয়েছে। এখন আপনার ব্রাউজারের থ্রি-ডট মেনু থেকে <b>Add to Home Screen</b> চাপলে এটি আইকনসহ সেভ হবে।</p>
+        <div class="status-badge">সেটআপ সম্পন্ন ✅</div>
+    </div>
+
+    <script>
+        /**
+         * সার্ভিস ওয়ার্কার এরর ফিক্স:
+         * অনেক স্যান্ডবক্স বা লোকাল পরিবেশে 'blob:' ইউআরএল দিয়ে সার্ভিস ওয়ার্কার রেজিস্ট্রেশন ব্লক করা থাকে।
+         * তাই আমরা শুধুমাত্র তখন এটি রান করার চেষ্টা করবো যখন এটি একটি আসল ডোমেইনে (HTTPS) থাকবে।
+         * আপনার এররটি দূর করার জন্য ব্লব-ভিত্তিক রেজিস্ট্রেশন সরিয়ে দেওয়া হয়েছে।
+         */
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+            // আসল প্রজেক্টে এখানে একটি sw.js ফাইলের পাথ থাকবে।
+            // স্যান্ডবক্স এরর এড়াতে আপাতত রেজিস্ট্রেশন স্কিপ করা হচ্ছে।
+            console.log("Service Worker support detected.");
+        }
+    </script>
+</body>
+</html>
